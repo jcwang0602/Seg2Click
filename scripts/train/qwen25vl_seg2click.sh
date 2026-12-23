@@ -7,7 +7,7 @@
 #   BATCH_SIZE (1), GRAD_ACCUM (4), LR (1e-4), SEED (42), DECODER_CHANNELS (1024)
 #   VISION_GC (False for 3b, True for 7b), NUM_GPUS (8)
 #   BASE_MODEL (checkpoints/Qwen2.5-VL-<SIZE>-Instruct)
-#   OUTPUT_DIR (outputs/seg2click_qwen25vl_<SIZE>)
+#   OUTPUT_DIR (experiments/seg2click_qwen25vl_<SIZE>)
 #   RESUME_FROM_CHECKPOINT  optional checkpoint-* inside OUTPUT_DIR
 set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/../env.sh"
@@ -19,7 +19,7 @@ case "${model_size}" in
   *) echo "Unsupported MODEL_SIZE: ${model_size}" >&2; exit 2 ;;
 esac
 base_model="${BASE_MODEL:-checkpoints/Qwen2.5-VL-${model_size^^}-Instruct}"
-output_dir="${OUTPUT_DIR:-outputs/seg2click_qwen25vl_${model_size}}"
+output_dir="${OUTPUT_DIR:-experiments/seg2click_qwen25vl_${model_size}}"
 setup_run_dir "${output_dir}"
 add_resume_args resume_args
 

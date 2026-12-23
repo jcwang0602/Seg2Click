@@ -3,13 +3,13 @@
 #
 #   BATCH_SIZE (1), GRAD_ACCUM (4), LR (1e-4), SEED (42), DECODER_CHANNELS (1024)
 #   NUM_GPUS (8), BASE_MODEL (checkpoints/Qwen3-VL-2B-Instruct)
-#   OUTPUT_DIR (outputs/seg2click_qwen3vl_2b)
+#   OUTPUT_DIR (experiments/seg2click_qwen3vl_2b)
 #   RESUME_FROM_CHECKPOINT  optional checkpoint-* inside OUTPUT_DIR
 set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/../env.sh"
 
 base_model="${BASE_MODEL:-checkpoints/Qwen3-VL-2B-Instruct}"
-output_dir="${OUTPUT_DIR:-outputs/seg2click_qwen3vl_2b}"
+output_dir="${OUTPUT_DIR:-experiments/seg2click_qwen3vl_2b}"
 setup_run_dir "${output_dir}"
 add_resume_args resume_args
 

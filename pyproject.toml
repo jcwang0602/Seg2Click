@@ -3,7 +3,7 @@ name = "seg2click"
 version = "0.1.0"
 description = "Seg2Click: GUI grounding by query-conditioned click-mask segmentation"
 readme = "README.md"
-license = {text = "MIT"}
+license = {text = "CC-BY-NC-4.0"}
 requires-python = ">=3.10,<3.13"
 # Install a CUDA build of torch/torchvision matching your driver first.
 dependencies = [
@@ -97,6 +97,22 @@ extend-immutable-calls = [
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = [
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D106",
+    "D107",
+    "S101",  # use of "assert"
+    "S102",  # use of "exec"
+    "S106",  # possible hardcoded password.
+    "PGH001",  # use of "eval"
+]
 
 [tool.ruff.lint.pep8-naming]
 staticmethod-decorators = [
